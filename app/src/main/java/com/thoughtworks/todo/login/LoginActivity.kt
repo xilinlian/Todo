@@ -1,13 +1,20 @@
 package com.thoughtworks.todo.login
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.thoughtworks.todo.HomeActivity
 import com.thoughtworks.todo.databinding.ActivityLoginBinding
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class LoginActivity : AppCompatActivity() {
+    val TAG = "sisi"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val viewModel: LoginViewModel by viewModels()
@@ -31,6 +38,23 @@ class LoginActivity : AppCompatActivity() {
             binding.loginButton.isEnabled = it.isValid
             if (it.passwordError != null) binding.passwordInput.error = it.passwordError
             if (it.usernameError != null) binding.usernameInput.error = it.usernameError
+        }
+
+        viewModel.loginResult.observe(this) { result ->
+            when(result) {
+                is LoginResult.Success -> {
+                    Log.d(TAG, "intent to home")
+                    val intent = Intent(this, HomeActivity::class.java)
+                    startActivity(intent)
+                } else -> {
+                    Toast.makeText(this, "login failed", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
+        binding.loginButton.setOnClickListener {
+            Log.d(TAG, "onCreate: click")
+            viewModel.login(binding.usernameInput.text.toString(), binding.passwordInput.text.toString())
         }
     }
 }

@@ -1,14 +1,27 @@
 package com.thoughtworks.todo.login
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.thoughtworks.todo.utils.Utils
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class LoginViewModel : ViewModel() {
+@HiltViewModel
+class LoginViewModel @Inject constructor(private val userRepository: UserRepository) : ViewModel() {
 
+    val TAG = "sisi"
     private val _formState = MutableLiveData<LoginFormState>()
     val formState: LiveData<LoginFormState>
         get() = _formState
+
+    private val _loginResult = MutableLiveData<LoginResult>()
+    val loginResult: LiveData<LoginResult>
+        get() = _loginResult
 
     fun formValidation(username: String, password: String) {
         val isUsernameValid = usernameValidation(username)
@@ -31,6 +44,17 @@ class LoginViewModel : ViewModel() {
         }
         if (isUsernameValid && isPasswordValid) {
             _formState.postValue(LoginFormState(isValid = true))
+        }
+    }
+
+    fun login(username: String, password: String) {
+        Log.d(TAG, "login: ")
+        viewModelScope.launch(Dispatchers.IO) {
+            val user = userRepository.findByName(username)
+            if (user != null && user.password == Utils().md5(password)) {
+                Log.d(TAG, "success")
+             _loginResult.postValue(LoginResult.Success(user))
+            }
         }
     }
 
