@@ -46,8 +46,9 @@ class LoginActivity : AppCompatActivity() {
                     Log.d(TAG, "intent to home")
                     val intent = Intent(this, HomeActivity::class.java)
                     startActivity(intent)
-                } else -> {
-                    Toast.makeText(this, "login failed", Toast.LENGTH_LONG).show()
+                }
+                is LoginResult.Error -> {
+                    Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
                 }
             }
         }

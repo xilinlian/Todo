@@ -51,9 +51,15 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         Log.d(TAG, "login: ")
         viewModelScope.launch(Dispatchers.IO) {
             val user = userRepository.findByName(username)
-            if (user != null && user.password == Utils().md5(password)) {
+            if (user == null) {
+                _loginResult.postValue(LoginResult.Error("用户不存在"))
+                return@launch
+            }
+            if (user.password == Utils().md5(password)) {
                 Log.d(TAG, "success")
              _loginResult.postValue(LoginResult.Success(user))
+            } else {
+                _loginResult.postValue(LoginResult.Error("密码错误"))
             }
         }
     }

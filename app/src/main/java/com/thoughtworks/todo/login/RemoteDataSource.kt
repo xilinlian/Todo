@@ -22,11 +22,12 @@ class RemoteDataSource @Inject constructor() {
                 val responseBody = response.body
                 if (responseBody != null) {
                     Log.d("sisi", "user: " + response.body.toString())
-                    return@withContext Gson().fromJson(responseBody.charStream(), User::class.java)
+                    val user = Gson().fromJson(responseBody.charStream(), User::class.java)
+                    if (user.name == username) return@withContext user
                 }
             }
         } catch (e: IOException) {
-            // 处理异常
+            e.printStackTrace()
         }
         return@withContext null
     }
