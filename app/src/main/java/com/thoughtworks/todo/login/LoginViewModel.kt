@@ -55,7 +55,7 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
                 _loginResult.postValue(LoginResult.Error("用户不存在"))
                 return@launch
             }
-            if (user.password == Utils().md5(password)) {
+            if (user.password == Utils.md5(password)) {
                 Log.d(TAG, "success")
              _loginResult.postValue(LoginResult.Success(user))
             } else {

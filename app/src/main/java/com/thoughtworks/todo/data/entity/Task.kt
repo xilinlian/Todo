@@ -2,6 +2,7 @@ package com.thoughtworks.todo.data.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.thoughtworks.todo.utils.Utils
 import java.util.Calendar
 
 @Entity
@@ -10,4 +11,8 @@ class Task(
     val content: String,
     val done: Boolean = false,
     val deadline: Calendar
-)
+) {
+    fun getFormattedDDL(): String {
+        return Utils.deadlineFormat(deadline)
+    }
+}

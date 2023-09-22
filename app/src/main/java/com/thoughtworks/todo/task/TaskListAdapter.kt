@@ -1,28 +1,22 @@
 package com.thoughtworks.todo.task
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
-import com.thoughtworks.todo.R
 import com.thoughtworks.todo.data.entity.Task
+import com.thoughtworks.todo.databinding.TaskItemBinding
 import com.thoughtworks.todo.utils.Utils
 
 class TaskListAdapter(private var list: List<Task>) :
     RecyclerView.Adapter<TaskListAdapter.ListViewHolder>() {
 
-    class ListViewHolder(view: View) : ViewHolder(view) {
-        val content: TextView = view.findViewById(R.id.task_content)
-        val date: TextView = view.findViewById(R.id.task_date)
-    }
+    class ListViewHolder(val binding: TaskItemBinding) : ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ListViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.task_item, parent, false)
-
-        return ListViewHolder(view)
+        val inflater = LayoutInflater.from(parent.context)
+        val binding = TaskItemBinding.inflate(inflater, parent, false)
+        return ListViewHolder(binding)
     }
 
     override fun getItemCount(): Int {
@@ -30,10 +24,24 @@ class TaskListAdapter(private var list: List<Task>) :
     }
 
     override fun onBindViewHolder(holder: ListViewHolder, position: Int) {
-        holder.content.text = list[position].content
-        holder.date.text = Utils().deadlineFormat(list[position].deadline)
+        val task = list[position]
+        holder.binding.model = task
+        setIsChecked(holder, task)
+        setTaskContent(holder, task)
+        setDeadline(holder, task)
     }
 
+    private fun setDeadline(holder: ListViewHolder, task: Task) {
+        holder.binding.taskDate.text = Utils.deadlineFormat(task.deadline)
+    }
+
+    private fun setTaskContent(holder: ListViewHolder, task: Task) {
+        holder.binding.taskContent.text = task.content
+    }
+
+    private fun setIsChecked(holder: ListViewHolder, task: Task) {
+        holder.binding.checkbox.isChecked = task.done
+    }
 
 
     fun updateTasks(tasks: List<Task>) {
