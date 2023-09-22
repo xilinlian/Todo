@@ -6,7 +6,6 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.TaskItemBinding
-import com.thoughtworks.todo.utils.Utils
 
 class TaskListAdapter(private var list: List<Task>) :
     RecyclerView.Adapter<TaskListAdapter.ListViewHolder>() {
@@ -24,25 +23,8 @@ class TaskListAdapter(private var list: List<Task>) :
     }
 
     override fun onBindViewHolder(holder: ListViewHolder, position: Int) {
-        val task = list[position]
-        holder.binding.model = task
-        setIsChecked(holder, task)
-        setTaskContent(holder, task)
-        setDeadline(holder, task)
+        holder.binding.model = list[position]
     }
-
-    private fun setDeadline(holder: ListViewHolder, task: Task) {
-        holder.binding.taskDate.text = Utils.deadlineFormat(task.deadline)
-    }
-
-    private fun setTaskContent(holder: ListViewHolder, task: Task) {
-        holder.binding.taskContent.text = task.content
-    }
-
-    private fun setIsChecked(holder: ListViewHolder, task: Task) {
-        holder.binding.checkbox.isChecked = task.done
-    }
-
 
     fun updateTasks(tasks: List<Task>) {
         this.list = tasks
