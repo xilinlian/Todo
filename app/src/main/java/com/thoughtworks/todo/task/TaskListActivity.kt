@@ -19,7 +19,6 @@ class TaskListActivity : AppCompatActivity() {
         binding.taskList.layoutManager = LinearLayoutManager(this)
         binding.taskList.adapter = mAdapter
 
-        viewModel.getTaskList()
         viewModel.taskList.observe(this) {
             mAdapter.updateTasks(it)
             binding.taskCount.text = String.format(getString(R.string.task_count), viewModel.taskList.value?.size ?: 0)

@@ -12,7 +12,11 @@ class TaskListViewModel : ViewModel() {
     val taskList: LiveData<List<Task>>
         get() = _taskList
 
-    fun getTaskList() {
+    init {
+        getTaskList()
+    }
+
+    private fun getTaskList() {
         val data = ArrayList<Task>()
         for (i in 9 downTo 0) {
             val time = Calendar.getInstance()
