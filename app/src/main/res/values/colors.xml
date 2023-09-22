@@ -7,4 +7,5 @@
     <color name="blue">#2196F3</color>
     <color name="black">#000000</color>
     <color name="disabled_color">#CFCBCB</color>
+    <color name="gray">#D1D1D3</color>
 </resources>

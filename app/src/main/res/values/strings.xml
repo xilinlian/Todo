@@ -4,4 +4,8 @@
     <string name="password">password</string>
     <string name="login">log in</string>
     <string name="todo_logo">todo logo</string>
+    <string name="weekday_label">Thursday, 23th</string>
+    <string name="month_label">July</string>
+    <string name="task_count">%d tasks</string>
+    <string name="created_date">Sep 20</string>
 </resources>
