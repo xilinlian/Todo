@@ -1,4 +1,4 @@
-package com.thoughtworks.todo.login
+package com.thoughtworks.todo.data.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

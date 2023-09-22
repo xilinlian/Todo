@@ -1,7 +1,8 @@
-package com.thoughtworks.todo.login
+package com.thoughtworks.todo.data.datasource
 
 import android.util.Log
 import com.google.gson.Gson
+import com.thoughtworks.todo.data.entity.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient

@@ -1,8 +1,8 @@
 package com.thoughtworks.todo
 
-import com.thoughtworks.todo.login.RemoteDataSource
+import com.thoughtworks.todo.data.datasource.RemoteDataSource
 import com.thoughtworks.todo.login.UserRepository
-import com.thoughtworks.todo.login.UserRepositoryImpl
+import com.thoughtworks.todo.repository.UserRepositoryImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

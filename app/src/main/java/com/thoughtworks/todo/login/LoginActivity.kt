@@ -8,7 +8,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.thoughtworks.todo.HomeActivity
+import com.thoughtworks.todo.task.TaskListActivity
 import com.thoughtworks.todo.databinding.ActivityLoginBinding
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -44,7 +44,7 @@ class LoginActivity : AppCompatActivity() {
             when(result) {
                 is LoginResult.Success -> {
                     Log.d(TAG, "intent to home")
-                    val intent = Intent(this, HomeActivity::class.java)
+                    val intent = Intent(this, TaskListActivity::class.java)
                     startActivity(intent)
                 }
                 is LoginResult.Error -> {
