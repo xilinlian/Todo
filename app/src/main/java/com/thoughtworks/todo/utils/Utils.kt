@@ -2,6 +2,9 @@ package com.thoughtworks.todo.utils
 
 import java.security.MessageDigest
 import java.security.NoSuchAlgorithmException
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class Utils {
     fun md5(s: String): String {
@@ -22,5 +25,9 @@ class Utils {
             e.printStackTrace()
         }
         return ""
+    }
+
+    fun deadlineFormat(deadline: Calendar): String {
+        return SimpleDateFormat("MMM d", Locale.ENGLISH).format(deadline.time)
     }
 }
