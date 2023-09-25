@@ -9,19 +9,31 @@ import com.thoughtworks.todo.databinding.ActivityTaskListBinding
 
 class TaskListActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityTaskListBinding
+    private val viewModel: TaskListViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = ActivityTaskListBinding.inflate(layoutInflater)
-        val viewModel: TaskListViewModel by viewModels()
-        val mAdapter = TaskListAdapter(list = ArrayList())
+        binding = ActivityTaskListBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        initObserver()
+    }
+
+    private fun initObserver() {
+        val mAdapter = setTaskListAdapter()
+        viewModel.taskList.observe(this) {
+            mAdapter.updateTasks(it)
+            binding.taskCount.text =
+                String.format(getString(R.string.task_count), viewModel.taskList.value?.size ?: 0)
+        }
+    }
+
+    private fun setTaskListAdapter(): TaskListAdapter {
+        val mAdapter = TaskListAdapter(list = ArrayList())
         binding.taskList.setHasFixedSize(true)
         binding.taskList.layoutManager = LinearLayoutManager(this)
         binding.taskList.adapter = mAdapter
-
-        viewModel.taskList.observe(this) {
-            mAdapter.updateTasks(it)
-            binding.taskCount.text = String.format(getString(R.string.task_count), viewModel.taskList.value?.size ?: 0)
-        }
+        return mAdapter
     }
 }
