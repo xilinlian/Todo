@@ -7,6 +7,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.thoughtworks.todo.R
 import com.thoughtworks.todo.databinding.ActivityTaskListBinding
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class TaskListActivity : AppCompatActivity() {
 
@@ -18,8 +21,15 @@ class TaskListActivity : AppCompatActivity() {
         binding = ActivityTaskListBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        initView()
         initObserver()
         initListener()
+    }
+
+    private fun initView() {
+        val date = Calendar.getInstance().time
+        binding.dataWeekDay.text = SimpleDateFormat("EEEE, dd", Locale.ENGLISH).format(date)
+        binding.dataMonth.text = SimpleDateFormat("MMM", Locale.ENGLISH).format(date)
     }
 
     private fun initListener() {
