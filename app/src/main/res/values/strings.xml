@@ -8,4 +8,10 @@
     <string name="month_label">July</string>
     <string name="task_count">%d tasks</string>
     <string name="created_date">Sep 20</string>
+    <string name="deadline_label">deadline</string>
+    <string name="reminder">reminder</string>
+    <string name="hint_task_title">Title…</string>
+    <string name="hint_task_description">description…</string>
+    <string name="save_task_desc">save task</string>
+    <string name="add_a_task_desc">add a task</string>
 </resources>

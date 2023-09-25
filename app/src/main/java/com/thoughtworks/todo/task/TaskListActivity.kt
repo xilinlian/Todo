@@ -1,5 +1,6 @@
 package com.thoughtworks.todo.task
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -18,6 +19,14 @@ class TaskListActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         initObserver()
+        initListener()
+    }
+
+    private fun initListener() {
+        binding.addTaskButton.setOnClickListener {
+            val intent = Intent(this, TaskEditActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun initObserver() {
