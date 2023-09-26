@@ -13,6 +13,6 @@ class Task(
     val deadline: Calendar
 ) {
     fun getFormattedDDL(): String {
-        return Utils.deadlineFormat(deadline)
+        return Utils.dateFormat(deadline, "MMM d")
     }
 }

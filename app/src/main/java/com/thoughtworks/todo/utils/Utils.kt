@@ -28,8 +28,8 @@ class Utils {
             return ""
         }
 
-        fun deadlineFormat(deadline: Calendar): String {
-            return SimpleDateFormat("MMM d", Locale.ENGLISH).format(deadline.time)
+        fun dateFormat(deadline: Calendar, pattern: String): String {
+            return SimpleDateFormat(pattern, Locale.ENGLISH).format(deadline.time)
         }
 
     }
