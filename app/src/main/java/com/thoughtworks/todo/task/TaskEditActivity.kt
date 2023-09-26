@@ -7,16 +7,24 @@ import android.util.Log
 import android.view.ViewGroup
 import android.widget.CalendarView
 import android.widget.PopupWindow
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.ActivityTaskEditBinding
 import com.thoughtworks.todo.utils.Utils
+import dagger.hilt.android.AndroidEntryPoint
+import java.text.SimpleDateFormat
 import java.util.Calendar
 
 private const val OFFSET = 0
 
+private const val MMM_D_YYYY = "MMM d, YYYY"
+
+@AndroidEntryPoint
 class TaskEditActivity : AppCompatActivity() {
     private val TAG = "sisi"
     private lateinit var binding: ActivityTaskEditBinding
+    private val viewModel: TaskEditViewModel by viewModels()
     private lateinit var calendarView: CalendarView
     private lateinit var popupWindow: PopupWindow
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,11 +59,20 @@ class TaskEditActivity : AppCompatActivity() {
         calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
             val deadline = Calendar.getInstance()
             deadline.set(year, month, dayOfMonth)
-            binding.deadline.text = Utils.dateFormat(deadline, "MMM d, YYYY")
+            binding.deadline.text = Utils.dateFormat(deadline, MMM_D_YYYY)
             popupWindow.dismiss()
         }
 
         binding.saveButton.setOnClickListener {
+            Log.d(TAG, "initListener: click")
+            Log.d(TAG, "vm: " + viewModel)
+            if (binding.deadline.text != null && binding.title.text != null) {
+                binding.saveButton.isEnabled = true
+                val calendar = Calendar.getInstance()
+                calendar.time =
+                    SimpleDateFormat(MMM_D_YYYY).parse(binding.deadline.text.toString())!!
+                viewModel.saveTask(Task(title = binding.title.text.toString(), deadline = calendar))
+            }
         }
     }
 }

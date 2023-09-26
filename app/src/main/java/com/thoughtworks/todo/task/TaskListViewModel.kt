@@ -21,7 +21,7 @@ class TaskListViewModel : ViewModel() {
         for (i in 9 downTo 0) {
             val time = Calendar.getInstance()
             time.add(Calendar.DAY_OF_MONTH, i)
-            data.add(Task(content = "task 1", deadline = time))
+            data.add(Task(title = "Task", description = "task 1", deadline = time))
         }
         _taskList.value = data.sortedBy { it.deadline }
     }

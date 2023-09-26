@@ -95,7 +95,6 @@
         android:backgroundTint="@color/blue"
         android:src="@drawable/ic_baseline_check_24"
         app:fabSize="normal"
-        android:enabled="false"
         android:contentDescription="@string/save_task_desc" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
