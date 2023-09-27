@@ -5,10 +5,10 @@ import androidx.room.Room
 import com.thoughtworks.todo.data.datasource.RemoteDataSource
 import com.thoughtworks.todo.data.datasource.TaskDataBase
 import com.thoughtworks.todo.data.datasource.TaskDataSource
-import com.thoughtworks.todo.login.UserRepository
+import com.thoughtworks.todo.repository.UserRepository
 import com.thoughtworks.todo.repository.TaskRepositoryImpl
 import com.thoughtworks.todo.repository.UserRepositoryImpl
-import com.thoughtworks.todo.task.TaskRepository
+import com.thoughtworks.todo.repository.TaskRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

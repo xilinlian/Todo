@@ -1,8 +1,10 @@
-package com.thoughtworks.todo.task
+package com.thoughtworks.todo.repository
 
 import com.thoughtworks.todo.data.entity.Task
 
 interface TaskRepository {
     suspend fun save(task: Task)
+    suspend fun getAllTasks(): List<Task>
+    suspend fun deleteAll()
 
 }

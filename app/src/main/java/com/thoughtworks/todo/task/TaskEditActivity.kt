@@ -1,5 +1,6 @@
 package com.thoughtworks.todo.task
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -7,18 +8,18 @@ import android.util.Log
 import android.view.ViewGroup
 import android.widget.CalendarView
 import android.widget.PopupWindow
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.ActivityTaskEditBinding
 import com.thoughtworks.todo.utils.Utils
 import dagger.hilt.android.AndroidEntryPoint
-import java.text.SimpleDateFormat
 import java.util.Calendar
 
 private const val OFFSET = 0
 
-private const val MMM_D_YYYY = "MMM d, YYYY"
+private const val MMM_D_YYYY = "MMM d, yyyy"
 
 @AndroidEntryPoint
 class TaskEditActivity : AppCompatActivity() {
@@ -64,15 +65,23 @@ class TaskEditActivity : AppCompatActivity() {
         }
 
         binding.saveButton.setOnClickListener {
-            Log.d(TAG, "initListener: click")
-            Log.d(TAG, "vm: " + viewModel)
-            if (binding.deadline.text != null && binding.title.text != null) {
-                binding.saveButton.isEnabled = true
+            val deadlineText = binding.deadline.text.toString()
+            val titleText = binding.title.text.toString()
+            if (deadlineText != "" && titleText != "") {
                 val calendar = Calendar.getInstance()
-                calendar.time =
-                    SimpleDateFormat(MMM_D_YYYY).parse(binding.deadline.text.toString())!!
-                viewModel.saveTask(Task(title = binding.title.text.toString(), deadline = calendar))
+                calendar.time = Utils.parseStringToDate(MMM_D_YYYY, deadlineText)
+                viewModel.saveTask(Task(title = titleText, deadline = calendar))
+
+                showToast("create task successfully")
+
+                val intent = Intent(this, TaskListActivity::class.java)
+                startActivity(intent)
+                finish()
             }
         }
+    }
+
+    private fun showToast(s: String) {
+        Toast.makeText(this, s, Toast.LENGTH_LONG).show()
     }
 }

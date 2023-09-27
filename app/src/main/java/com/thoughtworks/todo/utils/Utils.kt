@@ -32,5 +32,8 @@ class Utils {
             return SimpleDateFormat(pattern, Locale.ENGLISH).format(deadline.time)
         }
 
+        fun parseStringToDate(mmmDYyyy: String, date: String) =
+            SimpleDateFormat(mmmDYyyy, Locale.ENGLISH).parse(date)!!
+
     }
 }

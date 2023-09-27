@@ -3,10 +3,17 @@ package com.thoughtworks.todo.task
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.thoughtworks.todo.data.entity.Task
-import java.util.Calendar
+import com.thoughtworks.todo.repository.TaskRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class TaskListViewModel : ViewModel() {
+@HiltViewModel
+class TaskListViewModel @Inject constructor(private val taskRepository: TaskRepository) :
+    ViewModel() {
     private val _taskList = MutableLiveData<List<Task>>()
 
     val taskList: LiveData<List<Task>>
@@ -17,13 +24,10 @@ class TaskListViewModel : ViewModel() {
     }
 
     private fun getTaskList() {
-        val data = ArrayList<Task>()
-        for (i in 9 downTo 0) {
-            val time = Calendar.getInstance()
-            time.add(Calendar.DAY_OF_MONTH, i)
-            data.add(Task(title = "Task", description = "task 1", deadline = time))
+        viewModelScope.launch(Dispatchers.IO) {
+            val tasks = taskRepository.getAllTasks()
+            _taskList.postValue(tasks.sortedBy { it.deadline })
         }
-        _taskList.value = data.sortedBy { it.deadline }
     }
 
 

@@ -1,9 +1,9 @@
 package com.thoughtworks.todo.task
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thoughtworks.todo.data.entity.Task
+import com.thoughtworks.todo.repository.TaskRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -14,8 +14,13 @@ class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepo
     ViewModel() {
     fun saveTask(task: Task) {
         viewModelScope.launch(Dispatchers.IO) {
-            Log.d("sisi", "saveTask: vm")
             taskRepository.save(task)
+        }
+    }
+
+    fun deleteAllTasks() {
+        viewModelScope.launch {
+            taskRepository.deleteAll()
         }
     }
 

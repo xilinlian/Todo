@@ -1,4 +1,4 @@
-package com.thoughtworks.todo.login
+package com.thoughtworks.todo.repository
 
 import com.thoughtworks.todo.data.entity.User
 

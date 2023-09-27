@@ -7,10 +7,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.thoughtworks.todo.R
 import com.thoughtworks.todo.databinding.ActivityTaskListBinding
+import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+@AndroidEntryPoint
 class TaskListActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTaskListBinding
@@ -43,6 +45,7 @@ class TaskListActivity : AppCompatActivity() {
         val mAdapter = setTaskListAdapter()
         viewModel.taskList.observe(this) {
             mAdapter.updateTasks(it)
+            mAdapter.notifyDataSetChanged()
             binding.taskCount.text =
                 String.format(getString(R.string.task_count), viewModel.taskList.value?.size ?: 0)
         }
