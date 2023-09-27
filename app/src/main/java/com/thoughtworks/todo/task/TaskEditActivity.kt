@@ -67,17 +67,24 @@ class TaskEditActivity : AppCompatActivity() {
         binding.saveButton.setOnClickListener {
             val deadlineText = binding.deadline.text.toString()
             val titleText = binding.title.text.toString()
-            if (deadlineText != "" && titleText != "") {
-                val calendar = Calendar.getInstance()
-                calendar.time = Utils.parseStringToDate(MMM_D_YYYY, deadlineText)
-                viewModel.saveTask(Task(title = titleText, deadline = calendar))
 
-                showToast("create task successfully")
-
-                val intent = Intent(this, TaskListActivity::class.java)
-                startActivity(intent)
-                finish()
+            if (deadlineText == "" || titleText == "") {
+                showToast("Title and deadline can not be empty")
+                return@setOnClickListener
             }
+
+            val calendar = Calendar.getInstance()
+            calendar.time = Utils.parseStringToDate(MMM_D_YYYY, deadlineText)
+            val descriptionText = binding.description.text.toString()
+            val isDone = binding.doneCheckbox.isChecked
+            viewModel.saveTask(Task(title = titleText, deadline = calendar, description = descriptionText, done = isDone))
+
+            showToast("create task successfully")
+
+            val intent = Intent(this, TaskListActivity::class.java)
+            startActivity(intent)
+            finish()
+
         }
     }
 
