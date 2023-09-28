@@ -10,7 +10,7 @@ class Task(
     @PrimaryKey(autoGenerate = true) var id: Long = 0,
     val title: String,
     val description: String = "",
-    val done: Boolean = false,
+    var done: Boolean = false,
     val deadline: Calendar,
     val reminder: Boolean = false
 ) {

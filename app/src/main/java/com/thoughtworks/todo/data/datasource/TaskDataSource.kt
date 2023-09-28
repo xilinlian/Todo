@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy.Companion.REPLACE
 import androidx.room.Query
+import androidx.room.Update
 import com.thoughtworks.todo.data.entity.Task
 
 @Dao
@@ -23,5 +24,8 @@ interface TaskDataSource {
 
     @Query("DELETE FROM task")
     suspend fun deleteAll()
+
+    @Update
+    fun update(task: Task)
 
 }

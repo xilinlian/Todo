@@ -1,5 +1,6 @@
 package com.thoughtworks.todo.task
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -26,8 +27,31 @@ class TaskListViewModel @Inject constructor(private val taskRepository: TaskRepo
     private fun getTaskList() {
         viewModelScope.launch(Dispatchers.IO) {
             val tasks = taskRepository.getAllTasks()
-            _taskList.postValue(tasks.sortedBy { it.deadline })
+            _taskList.postValue(sortTasks(tasks))
         }
+    }
+
+    fun checkTask(task: Task) {
+        viewModelScope.launch(Dispatchers.IO) {
+            Log.d("sisi", "checkTask: vm" + task.toString())
+            try {
+                taskRepository.update(task)
+                val sortTasks = updateTaskList(task)
+                _taskList.postValue(sortTasks)
+            } catch (error: Error) {
+                error.printStackTrace()
+            }
+         }
+    }
+
+    private fun sortTasks(tasks: List<Task>) =
+        tasks.sortedWith(compareBy({ it.done }, { it.deadline }))
+
+    private fun updateTaskList(task: Task): List<Task> {
+        val currentList = taskList.value!!.toMutableList()
+        currentList.remove(task)
+        currentList.add(task)
+        return sortTasks(currentList)
     }
 
 

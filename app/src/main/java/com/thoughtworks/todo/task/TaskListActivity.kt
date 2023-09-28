@@ -2,6 +2,7 @@ package com.thoughtworks.todo.task
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -45,17 +46,21 @@ class TaskListActivity : AppCompatActivity() {
         val mAdapter = setTaskListAdapter()
         viewModel.taskList.observe(this) {
             mAdapter.updateTasks(it)
-            mAdapter.notifyDataSetChanged()
             binding.taskCount.text =
                 String.format(getString(R.string.task_count), viewModel.taskList.value?.size ?: 0)
         }
     }
 
     private fun setTaskListAdapter(): TaskListAdapter {
-        val mAdapter = TaskListAdapter(list = ArrayList())
-        binding.taskList.setHasFixedSize(true)
-        binding.taskList.layoutManager = LinearLayoutManager(this)
-        binding.taskList.adapter = mAdapter
-        return mAdapter
+        val taskListAdapter = TaskListAdapter(list = ArrayList()) { task ->
+            Log.d("sisi", "setTaskListAdapter")
+            viewModel.checkTask(task)
+        }
+        binding.taskList.apply {
+            setHasFixedSize(true)
+            layoutManager = LinearLayoutManager(context)
+            adapter = taskListAdapter
+        }
+        return taskListAdapter
     }
 }

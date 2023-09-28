@@ -6,5 +6,6 @@ interface TaskRepository {
     suspend fun save(task: Task): Task
     suspend fun getAllTasks(): List<Task>
     suspend fun deleteAll()
+    suspend fun update(task: Task)
 
 }

@@ -1,5 +1,6 @@
 package com.thoughtworks.todo.repository
 
+import android.util.Log
 import com.thoughtworks.todo.data.datasource.TaskDataSource
 import com.thoughtworks.todo.data.entity.Task
 import javax.inject.Inject
@@ -18,5 +19,10 @@ class TaskRepositoryImpl @Inject constructor(private val taskDataSource: TaskDat
 
     override suspend fun deleteAll() {
         taskDataSource.deleteAll()
+    }
+
+    override suspend fun update(task: Task) {
+        Log.d("sisi", "update: repo" + task.id + task.done)
+        taskDataSource.update(task)
     }
 }
