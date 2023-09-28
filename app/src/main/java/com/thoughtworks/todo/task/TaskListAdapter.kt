@@ -3,8 +3,10 @@ package com.thoughtworks.todo.task
 import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
+import com.thoughtworks.todo.R
 import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.TaskItemBinding
 
@@ -18,14 +20,17 @@ class TaskListAdapter(
         fun onItemCheck(task: Task)
         fun onItemClick(id: Long)
     }
-    
+
     class ItemViewHolder(val binding: TaskItemBinding) : ViewHolder(binding.root) {
         fun setDoneTextFlag(isDone: Boolean) {
             if (isDone) {
                 binding.taskTitle.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG
+                binding.taskTitle.setTextColor(ContextCompat.getColor(binding.taskTitle.context, R.color.gray))
             } else {
                 binding.taskTitle.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG.inv() and
                         binding.taskTitle.paintFlags
+                binding.taskTitle.setTextColor(ContextCompat.getColor(binding.taskTitle.context, R.color.black))
+
             }
         }
 
