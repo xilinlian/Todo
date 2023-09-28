@@ -1,5 +1,7 @@
 package com.thoughtworks.todo.task
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.thoughtworks.todo.data.entity.Task
@@ -12,9 +14,19 @@ import javax.inject.Inject
 @HiltViewModel
 class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepository) :
     ViewModel() {
-    fun saveTask(task: Task) {
+
+    private val _savedTask = MutableLiveData<Task>()
+    val savedTask: LiveData<Task>
+        get() = _savedTask
+
+    fun saveTaskWithReminder(task: Task) {
         viewModelScope.launch(Dispatchers.IO) {
-            taskRepository.save(task)
+            try {
+                val savedTask = taskRepository.save(task)
+                _savedTask.postValue(savedTask)
+            } catch (e: Error) {
+                e.printStackTrace()
+            }
         }
     }
 

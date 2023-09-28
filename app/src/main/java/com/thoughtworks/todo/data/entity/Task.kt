@@ -7,11 +7,12 @@ import java.util.Calendar
 
 @Entity
 class Task(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @PrimaryKey(autoGenerate = true) var id: Long = 0,
     val title: String,
     val description: String = "",
     val done: Boolean = false,
-    val deadline: Calendar
+    val deadline: Calendar,
+    val reminder: Boolean = false
 ) {
     fun getFormattedDDL(): String {
         return Utils.dateFormat(deadline, "MMM d")

@@ -1,5 +1,7 @@
 package com.thoughtworks.todo.task
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -11,15 +13,19 @@ import android.widget.PopupWindow
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.thoughtworks.todo.common.Constant.EXTRAS_TASK_ID
+import com.thoughtworks.todo.common.Constant.EXTRAS_TASK_TITLE
+import com.thoughtworks.todo.common.Constant.MMM_D_YYYY
 import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.ActivityTaskEditBinding
+import com.thoughtworks.todo.receiver.AlarmReceiver
 import com.thoughtworks.todo.utils.Utils
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Calendar
 
 private const val OFFSET = 0
 
-private const val MMM_D_YYYY = "MMM d, yyyy"
+private const val SIX_HOUR = 6 * 60 * 1000
 
 @AndroidEntryPoint
 class TaskEditActivity : AppCompatActivity() {
@@ -36,6 +42,31 @@ class TaskEditActivity : AppCompatActivity() {
         initCalendarView()
 
         initListener()
+
+        initObserver()
+    }
+
+    private fun initObserver() {
+        viewModel.savedTask.observe(this) {
+            val alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
+            val intent = Intent(this, AlarmReceiver::class.java)
+            val task = viewModel.savedTask.value!!
+            intent.putExtra(EXTRAS_TASK_ID, task.id)
+            intent.putExtra(EXTRAS_TASK_TITLE, task.title)
+
+            val pendingIntent = PendingIntent.getBroadcast(
+                this, task.id.toInt(), intent,
+                PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE
+            )
+
+            if (task.reminder && !task.done) {
+                val triggerAtMillis = task.deadline.timeInMillis + SIX_HOUR
+                alarmManager.set(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+            } else {
+                pendingIntent.cancel()
+                alarmManager.cancel(pendingIntent)
+            }
+        }
     }
 
     private fun initCalendarView() {
@@ -77,14 +108,21 @@ class TaskEditActivity : AppCompatActivity() {
             calendar.time = Utils.parseStringToDate(MMM_D_YYYY, deadlineText)
             val descriptionText = binding.description.text.toString()
             val isDone = binding.doneCheckbox.isChecked
-            viewModel.saveTask(Task(title = titleText, deadline = calendar, description = descriptionText, done = isDone))
-
+            val isRemind = binding.reminder.isChecked
+            viewModel.saveTaskWithReminder(
+                Task(
+                    title = titleText,
+                    deadline = calendar,
+                    description = descriptionText,
+                    done = isDone,
+                    reminder = isRemind
+                )
+            )
             showToast("create task successfully")
 
             val intent = Intent(this, TaskListActivity::class.java)
             startActivity(intent)
             finish()
-
         }
     }
 

@@ -10,7 +10,13 @@ import com.thoughtworks.todo.data.entity.Task
 interface TaskDataSource {
 
     @Insert(onConflict = REPLACE, entity = Task::class)
-    suspend fun save(task: Task)
+    suspend fun save(task: Task): Long
+
+    suspend fun saveTask(task: Task): Task {
+        val id = save(task)
+        task.id = id
+        return task
+    }
 
     @Query("SELECT * FROM task")
     suspend fun findAllTasks(): List<Task>
