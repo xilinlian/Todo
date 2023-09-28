@@ -45,4 +45,11 @@ class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepo
         }
     }
 
+    fun checkTask(isDone: Boolean) {
+        _initializedTask.value?.done = isDone
+        viewModelScope.launch(Dispatchers.IO) {
+            initializedTask.value?.let { taskRepository.update(it) }
+        }
+    }
+
 }

@@ -106,6 +106,7 @@ class TaskEditActivity : AppCompatActivity() {
         }
 
         binding.doneCheckbox.setOnClickListener {
+            viewModel.checkTask(binding.doneCheckbox.isChecked)
         }
 
         binding.saveButton.setOnClickListener {
