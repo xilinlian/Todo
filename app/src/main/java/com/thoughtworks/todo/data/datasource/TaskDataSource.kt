@@ -28,4 +28,7 @@ interface TaskDataSource {
     @Update
     fun update(task: Task)
 
+    @Query("SELECT * FROM task WHERE id = :taskId")
+    fun findById(taskId: Long): Task?
+
 }

@@ -8,16 +8,24 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.TaskItemBinding
 
-class TaskListAdapter(private var list: List<Task>, private val onItemCheckCallback: (task: Task) -> Unit) :
+class TaskListAdapter(
+    private var list: List<Task>,
+    private val callbacks: ItemAdapterCallbacks
+) :
     RecyclerView.Adapter<TaskListAdapter.ItemViewHolder>() {
 
+    interface ItemAdapterCallbacks {
+        fun onItemCheck(task: Task)
+        fun onItemClick(id: Long)
+    }
+    
     class ItemViewHolder(val binding: TaskItemBinding) : ViewHolder(binding.root) {
         fun setDoneTextFlag(isDone: Boolean) {
             if (isDone) {
-                binding.taskContent.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG
+                binding.taskTitle.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG
             } else {
-                binding.taskContent.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG.inv() and
-                        binding.taskContent.paintFlags
+                binding.taskTitle.paintFlags = Paint.STRIKE_THRU_TEXT_FLAG.inv() and
+                        binding.taskTitle.paintFlags
             }
         }
 
@@ -41,7 +49,10 @@ class TaskListAdapter(private var list: List<Task>, private val onItemCheckCallb
         val checkbox = holder.binding.checkbox
         checkbox.setOnClickListener {
             currentTask.done = checkbox.isChecked
-            this.onItemCheckCallback(currentTask)
+            this.callbacks.onItemCheck(currentTask)
+        }
+        holder.binding.taskTitle.setOnClickListener {
+            this.callbacks.onItemClick(currentTask.id)
         }
     }
 

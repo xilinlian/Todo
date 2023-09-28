@@ -7,6 +7,8 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.thoughtworks.todo.R
+import com.thoughtworks.todo.common.Constant.EXTRAS_TASK_ID
+import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.ActivityTaskListBinding
 import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
@@ -52,10 +54,21 @@ class TaskListActivity : AppCompatActivity() {
     }
 
     private fun setTaskListAdapter(): TaskListAdapter {
-        val taskListAdapter = TaskListAdapter(list = ArrayList()) { task ->
-            Log.d("sisi", "setTaskListAdapter")
-            viewModel.checkTask(task)
-        }
+        val taskListAdapter = TaskListAdapter(
+            list = ArrayList(),
+            callbacks = object : TaskListAdapter.ItemAdapterCallbacks {
+                override fun onItemCheck(task: Task) {
+                    Log.d("sisi", "setTaskListAdapter")
+                    viewModel.checkTask(task)
+                }
+
+                override fun onItemClick(id: Long) {
+                    val intent = Intent(this@TaskListActivity, TaskEditActivity::class.java)
+                    intent.putExtra(EXTRAS_TASK_ID, id)
+                    startActivity(intent)
+                }
+            })
+
         binding.taskList.apply {
             setHasFixedSize(true)
             layoutManager = LinearLayoutManager(context)

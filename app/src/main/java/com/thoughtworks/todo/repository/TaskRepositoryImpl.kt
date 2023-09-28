@@ -25,4 +25,8 @@ class TaskRepositoryImpl @Inject constructor(private val taskDataSource: TaskDat
         Log.d("sisi", "update: repo" + task.id + task.done)
         taskDataSource.update(task)
     }
+
+    override suspend fun findById(taskId: Long): Task? {
+        return taskDataSource.findById(taskId)
+    }
 }

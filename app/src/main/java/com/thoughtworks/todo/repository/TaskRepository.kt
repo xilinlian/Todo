@@ -7,5 +7,6 @@ interface TaskRepository {
     suspend fun getAllTasks(): List<Task>
     suspend fun deleteAll()
     suspend fun update(task: Task)
+    suspend fun findById(taskId: Long): Task?
 
 }

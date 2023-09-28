@@ -39,11 +39,21 @@ class TaskEditActivity : AppCompatActivity() {
         binding = ActivityTaskEditBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        initCalendarView()
+        initView()
 
         initListener()
 
         initObserver()
+    }
+
+    private fun initView() {
+        val taskId = intent.getLongExtra(EXTRAS_TASK_ID, 0)
+        viewModel.findById(taskId)
+        viewModel.initializedTask.observe(this) {
+            binding.task = viewModel.initializedTask.value
+        }
+
+        initCalendarView()
     }
 
     private fun initObserver() {
@@ -95,6 +105,9 @@ class TaskEditActivity : AppCompatActivity() {
             popupWindow.dismiss()
         }
 
+        binding.doneCheckbox.setOnClickListener {
+        }
+
         binding.saveButton.setOnClickListener {
             val deadlineText = binding.deadline.text.toString()
             val titleText = binding.title.text.toString()
@@ -104,20 +117,7 @@ class TaskEditActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val calendar = Calendar.getInstance()
-            calendar.time = Utils.parseStringToDate(MMM_D_YYYY, deadlineText)
-            val descriptionText = binding.description.text.toString()
-            val isDone = binding.doneCheckbox.isChecked
-            val isRemind = binding.reminder.isChecked
-            viewModel.saveTaskWithReminder(
-                Task(
-                    title = titleText,
-                    deadline = calendar,
-                    description = descriptionText,
-                    done = isDone,
-                    reminder = isRemind
-                )
-            )
+            saveTask(deadlineText, titleText)
             showToast("create task successfully")
 
             val intent = Intent(this, TaskListActivity::class.java)
@@ -129,6 +129,23 @@ class TaskEditActivity : AppCompatActivity() {
             startActivity(Intent(this, TaskListActivity::class.java))
             finish()
         }
+    }
+
+    private fun saveTask(deadlineText: String, titleText: String) {
+        val calendar = Calendar.getInstance()
+        calendar.time = Utils.parseStringToDate(MMM_D_YYYY, deadlineText)
+        val descriptionText = binding.description.text.toString()
+        val isDone = binding.doneCheckbox.isChecked
+        val isRemind = binding.reminder.isChecked
+        viewModel.saveTaskWithReminder(
+            Task(
+                title = titleText,
+                deadline = calendar,
+                description = descriptionText,
+                done = isDone,
+                reminder = isRemind
+            )
+        )
     }
 
     private fun showToast(s: String) {

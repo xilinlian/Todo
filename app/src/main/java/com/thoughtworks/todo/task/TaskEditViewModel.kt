@@ -16,6 +16,9 @@ class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepo
     ViewModel() {
 
     private val _savedTask = MutableLiveData<Task>()
+    private val _initializedTask = MutableLiveData<Task>()
+    val initializedTask: LiveData<Task>
+        get() = _initializedTask
     val savedTask: LiveData<Task>
         get() = _savedTask
 
@@ -33,6 +36,12 @@ class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepo
     fun deleteAllTasks() {
         viewModelScope.launch {
             taskRepository.deleteAll()
+        }
+    }
+
+    fun findById(taskId: Long) {
+        viewModelScope.launch(Dispatchers.IO) {
+           _initializedTask.postValue(taskRepository.findById(taskId))
         }
     }
 
