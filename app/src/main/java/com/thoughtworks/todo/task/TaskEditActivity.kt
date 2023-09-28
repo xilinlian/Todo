@@ -124,6 +124,11 @@ class TaskEditActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+
+        binding.toolbar.setOnClickListener {
+            startActivity(Intent(this, TaskListActivity::class.java))
+            finish()
+        }
     }
 
     private fun showToast(s: String) {
