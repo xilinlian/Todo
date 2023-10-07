@@ -20,6 +20,7 @@ class TaskListActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTaskListBinding
     private val viewModel: TaskListViewModel by viewModels()
+    private lateinit var mAdapter: TaskListAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +46,7 @@ class TaskListActivity : AppCompatActivity() {
     }
 
     private fun initObserver() {
-        val mAdapter = setTaskListAdapter()
+        setTaskListAdapter()
         viewModel.taskList.observe(this) {
             mAdapter.updateTasks(it)
             binding.taskCount.text =
@@ -53,8 +54,8 @@ class TaskListActivity : AppCompatActivity() {
         }
     }
 
-    private fun setTaskListAdapter(): TaskListAdapter {
-        val taskListAdapter = TaskListAdapter(
+    private fun setTaskListAdapter() {
+        mAdapter = TaskListAdapter(
             list = ArrayList(),
             callbacks = object : TaskListAdapter.ItemAdapterCallbacks {
                 override fun onItemCheck(task: Task) {
@@ -72,8 +73,7 @@ class TaskListActivity : AppCompatActivity() {
         binding.taskList.apply {
             setHasFixedSize(true)
             layoutManager = LinearLayoutManager(context)
-            adapter = taskListAdapter
+            adapter = mAdapter
         }
-        return taskListAdapter
     }
 }
