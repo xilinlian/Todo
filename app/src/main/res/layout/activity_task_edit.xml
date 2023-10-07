@@ -111,5 +111,19 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/delete_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:backgroundTint="@color/gray"
+            app:borderWidth="0dp"
+            android:contentDescription="@string/delete_task_desc"
+            android:src="@drawable/ic_baseline_clear_24"
+            app:fabSize="normal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/save_button" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

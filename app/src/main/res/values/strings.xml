@@ -14,4 +14,5 @@
     <string name="hint_task_description">description…</string>
     <string name="save_task_desc">save task</string>
     <string name="add_a_task_desc">add a task</string>
+    <string name="delete_task_desc">delete a task</string>
 </resources>

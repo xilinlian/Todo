@@ -134,16 +134,27 @@ class TaskEditActivity : AppCompatActivity() {
                 showToast("update task successfully")
             }
 
+            returnToListActivity()
+        }
 
-            val intent = Intent(this, TaskListActivity::class.java)
-            startActivity(intent)
-            finish()
+        binding.deleteButton.setOnClickListener {
+            binding.task?.let { it1 ->
+                viewModel.deleteTask(it1)
+                showToast("delete task successfully")
+            }
+            returnToListActivity()
         }
 
         binding.toolbar.setOnClickListener {
             startActivity(Intent(this, TaskListActivity::class.java))
             finish()
         }
+    }
+
+    private fun returnToListActivity() {
+        val intent = Intent(this, TaskListActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 
     private fun saveTask(deadlineText: String, titleText: String) {

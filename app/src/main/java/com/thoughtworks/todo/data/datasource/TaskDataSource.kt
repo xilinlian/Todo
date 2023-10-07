@@ -1,6 +1,7 @@
 package com.thoughtworks.todo.data.datasource
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy.Companion.REPLACE
 import androidx.room.Query
@@ -30,5 +31,8 @@ interface TaskDataSource {
 
     @Query("SELECT * FROM task WHERE id = :taskId")
     fun findById(taskId: Long): Task?
+
+    @Delete
+    fun delete(task: Task)
 
 }

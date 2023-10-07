@@ -29,4 +29,8 @@ class TaskRepositoryImpl @Inject constructor(private val taskDataSource: TaskDat
     override suspend fun findById(taskId: Long): Task? {
         return taskDataSource.findById(taskId)
     }
+
+    override suspend fun delete(task: Task) {
+        return taskDataSource.delete(task)
+    }
 }

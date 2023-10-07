@@ -56,4 +56,14 @@ class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepo
         }
     }
 
+    fun deleteTask(task: Task) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                taskRepository.delete(task)
+            } catch (e: Error) {
+                e.printStackTrace()
+            }
+        }
+    }
+
 }
