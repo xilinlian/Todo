@@ -51,9 +51,17 @@ class TaskEditActivity : AppCompatActivity() {
         viewModel.findById(taskId)
         viewModel.initializedTask.observe(this) {
             binding.task = viewModel.initializedTask.value
+            setDeadlineView()
         }
 
         initCalendarView()
+    }
+
+    private fun setDeadlineView() {
+        binding.deadline.text = Utils.dateFormat(
+            viewModel.initializedTask.value?.deadline ?: Calendar.getInstance(),
+            MMM_D_YYYY
+        )
     }
 
     private fun initObserver() {
