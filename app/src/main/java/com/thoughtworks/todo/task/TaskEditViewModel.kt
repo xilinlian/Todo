@@ -41,7 +41,11 @@ class TaskEditViewModel @Inject constructor(private val taskRepository: TaskRepo
 
     fun findById(taskId: Long) {
         viewModelScope.launch(Dispatchers.IO) {
-           _initializedTask.postValue(taskRepository.findById(taskId))
+            try {
+                _initializedTask.postValue(taskRepository.findById(taskId))
+            } catch (e: Error) {
+                e.printStackTrace()
+            }
         }
     }
 

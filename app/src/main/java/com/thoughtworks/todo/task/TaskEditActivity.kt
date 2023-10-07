@@ -119,7 +119,13 @@ class TaskEditActivity : AppCompatActivity() {
             }
 
             saveTask(deadlineText, titleText)
-            showToast("create task successfully")
+
+            if (viewModel.initializedTask.value == null) {
+                showToast("create task successfully")
+            } else {
+                showToast("update task successfully")
+            }
+
 
             val intent = Intent(this, TaskListActivity::class.java)
             startActivity(intent)
@@ -140,6 +146,7 @@ class TaskEditActivity : AppCompatActivity() {
         val isRemind = binding.reminder.isChecked
         viewModel.saveTaskWithReminder(
             Task(
+                id = binding.task?.id ?: 0,
                 title = titleText,
                 deadline = calendar,
                 description = descriptionText,
