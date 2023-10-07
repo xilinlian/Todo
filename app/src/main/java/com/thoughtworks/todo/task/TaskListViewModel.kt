@@ -11,7 +11,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
 @HiltViewModel
 class TaskListViewModel @Inject constructor(private val taskRepository: TaskRepository) :
     ViewModel() {
@@ -36,7 +35,7 @@ class TaskListViewModel @Inject constructor(private val taskRepository: TaskRepo
             Log.d("sisi", "checkTask: vm" + task.toString())
             try {
                 taskRepository.update(task)
-                val sortTasks = updateTaskList(task)
+                val sortTasks = sortTasks(taskList.value!!.toMutableList())
                 _taskList.postValue(sortTasks)
             } catch (error: Error) {
                 error.printStackTrace()
@@ -44,15 +43,10 @@ class TaskListViewModel @Inject constructor(private val taskRepository: TaskRepo
          }
     }
 
-    private fun sortTasks(tasks: List<Task>) =
-        tasks.sortedWith(compareBy({ it.done }, { it.deadline }))
-
-    private fun updateTaskList(task: Task): List<Task> {
-        val currentList = taskList.value!!.toMutableList()
-        currentList.remove(task)
-        currentList.add(task)
-        return sortTasks(currentList)
+    private fun sortTasks(tasks: List<Task>): List<Task> {
+        return tasks.sortedWith(compareBy({ it.done }, { it.deadline }))
     }
 
 
 }
+
