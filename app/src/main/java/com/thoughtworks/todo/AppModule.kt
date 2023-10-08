@@ -2,6 +2,7 @@ package com.thoughtworks.todo
 
 import android.app.Application
 import androidx.room.Room
+import com.thoughtworks.todo.data.LocalDataSource
 import com.thoughtworks.todo.data.datasource.RemoteDataSource
 import com.thoughtworks.todo.data.datasource.TaskDataBase
 import com.thoughtworks.todo.data.datasource.TaskDataSource
@@ -27,8 +28,14 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideUserRepository(remoteDataSource: RemoteDataSource): UserRepository {
-        return UserRepositoryImpl(remoteDataSource)
+    fun provideLocalDataSource(app: Application): LocalDataSource {
+        return LocalDataSource(app)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserRepository(remoteDataSource: RemoteDataSource, localDataSource: LocalDataSource): UserRepository {
+        return UserRepositoryImpl(remoteDataSource, localDataSource)
     }
 
     @Provides

@@ -57,7 +57,7 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
                 return@launch
             }
             if (user.password == Utils.md5(password)) {
-                Log.d(TAG, "success")
+                userRepository.updateLoginUserStatus(user, LoginStatus.LOGGED_IN)
              _loginResult.postValue(LoginResult.Success(user))
             } else {
                 _loginResult.postValue(LoginResult.Error("密码错误"))
