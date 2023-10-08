@@ -20,4 +20,8 @@ class UserRepositoryImpl @Inject constructor(
     override suspend fun updateLoginUserStatus(user: User, status: LoginStatus) {
         localDataSource.updateLoginUserStatus(user, status)
     }
+
+    override suspend fun loadUserFromLocal(): User? {
+        return localDataSource.loadUserFromLocal()
+    }
 }

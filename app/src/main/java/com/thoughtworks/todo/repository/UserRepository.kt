@@ -6,4 +6,5 @@ import com.thoughtworks.todo.login.LoginStatus
 interface UserRepository {
     suspend fun findByName(username: String): User?
     suspend fun updateLoginUserStatus(user: User, status: LoginStatus)
+    suspend fun loadUserFromLocal(): User?
 }

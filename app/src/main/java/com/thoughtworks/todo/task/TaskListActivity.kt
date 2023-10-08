@@ -7,19 +7,27 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.thoughtworks.todo.R
 import com.thoughtworks.todo.common.Constant.EXTRAS_TASK_ID
 import com.thoughtworks.todo.data.entity.Task
 import com.thoughtworks.todo.databinding.ActivityTaskListBinding
 import com.thoughtworks.todo.login.LoginActivity
+import com.thoughtworks.todo.login.LoginStatus
+import com.thoughtworks.todo.repository.UserRepository
+import com.thoughtworks.todo.utils.UserContext
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class TaskListActivity : AppCompatActivity() {
+
+    @Inject lateinit var userRepository: UserRepository
 
     private lateinit var binding: ActivityTaskListBinding
     private val viewModel: TaskListViewModel by viewModels()
@@ -91,13 +99,24 @@ class TaskListActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.log_out -> {
-                Intent(this, LoginActivity::class.java).also {
-                    startActivity(it)
+                lifecycleScope.launch {
+                    userRepository.updateLoginUserStatus(
+                        UserContext.getUser()!!,
+                        LoginStatus.LOGGED_OUT
+                    )
                 }
-                finish()
+                goToLoginActivity()
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    private fun goToLoginActivity() {
+        Intent(this, LoginActivity::class.java).also {
+            startActivity(it)
+        }
+        finish()
     }
 }

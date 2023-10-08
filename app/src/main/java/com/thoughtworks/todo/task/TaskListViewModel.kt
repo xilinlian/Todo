@@ -46,7 +46,5 @@ class TaskListViewModel @Inject constructor(private val taskRepository: TaskRepo
     private fun sortTasks(tasks: List<Task>): List<Task> {
         return tasks.sortedWith(compareBy({ it.done }, { it.deadline }))
     }
-
-
 }
 
