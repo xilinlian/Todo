@@ -1,4 +1,4 @@
-package com.thoughtworks.todo
+package com.thoughtworks.todo.di
 
 import android.app.Application
 import androidx.room.Room
